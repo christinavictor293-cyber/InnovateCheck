@@ -1,13 +1,12 @@
-
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { useNavigate, Link } from 'react-router-dom'
+import { Zap } from 'lucide-react'
 
 import api from '@/services/api'
 
 import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
@@ -44,82 +43,101 @@ function Login() {
     }
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
-
-            <Card className="w-full max-w-md shadow-lg">
-
-                <CardHeader className="text-center">
-                    <CardTitle className="text-3xl font-bold">
+        <div className="min-h-screen flex bg-background">
+            {/* Left branding panel — hidden on mobile */}
+            <div className="hidden lg:flex lg:w-1/2 flex-col justify-between bg-sidebar p-10">
+                <div className="flex items-center gap-2.5">
+                    <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary">
+                        <Zap className="size-4 text-primary-foreground" />
+                    </span>
+                    <span className="text-base font-semibold text-sidebar-foreground">
                         InnovateCheck
-                    </CardTitle>
+                    </span>
+                </div>
 
-                    <CardDescription>
-                        Sign in to your account
-                    </CardDescription>
-                </CardHeader>
+                <div className="space-y-4">
+                    <h2 className="text-3xl font-bold text-sidebar-foreground leading-snug">
+                        Assess your ideas.<br />
+                        Build with confidence.
+                    </h2>
+                    <p className="text-sm text-sidebar-foreground/60 max-w-sm leading-relaxed">
+                        InnovateCheck uses AI-powered similarity analysis to help teams evaluate project ideas, avoid duplication, and ship with clarity.
+                    </p>
+                </div>
 
-                <CardContent>
+                <p className="text-xs text-sidebar-foreground/30">
+                    © {new Date().getFullYear()} InnovateCheck
+                </p>
+            </div>
 
-                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+            {/* Right form panel */}
+            <div className="flex flex-1 items-center justify-center p-6">
+                <div className="w-full max-w-sm space-y-6">
+                    {/* Mobile brand */}
+                    <div className="flex items-center gap-2 lg:hidden">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary">
+                            <Zap className="size-3.5 text-primary-foreground" />
+                        </span>
+                        <span className="text-sm font-semibold">InnovateCheck</span>
+                    </div>
 
-                        <div className="space-y-2">
+                    <div>
+                        <h1 className="text-xl font-semibold tracking-tight">
+                            Sign in to your account
+                        </h1>
+                        <p className="text-sm text-muted-foreground mt-1">
+                            Welcome back — enter your credentials below.
+                        </p>
+                    </div>
+
+                    <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
+                        <div className="space-y-1.5">
                             <Label htmlFor="email">Email</Label>
-
                             <Input
                                 id="email"
                                 type="email"
-                                placeholder="Enter your email"
+                                placeholder="you@example.com"
                                 {...register('email')}
                             />
-
                             {errors.email && (
-                                <p className="text-sm text-red-500">
-                                    {errors.email.message}
-                                </p>
+                                <p className="text-xs text-destructive">{errors.email.message}</p>
                             )}
                         </div>
 
-                        <div className="space-y-2">
+                        <div className="space-y-1.5">
                             <Label htmlFor="password">Password</Label>
-
                             <Input
                                 id="password"
                                 type="password"
-                                placeholder="Enter your password"
+                                placeholder="••••••••"
                                 {...register('password')}
                             />
-
                             {errors.password && (
-                                <p className="text-sm text-red-500">
-                                    {errors.password.message}
-                                </p>
+                                <p className="text-xs text-destructive">{errors.password.message}</p>
                             )}
                         </div>
 
                         <Button
                             type="submit"
                             className="w-full"
+                            size="lg"
                             disabled={isSubmitting}
                         >
-                            {isSubmitting ? 'Signing in...' : 'Login'}
+                            {isSubmitting ? 'Signing in…' : 'Sign in'}
                         </Button>
-
                     </form>
 
-                    <p className="mt-5 text-center text-sm text-slate-600">
+                    <p className="text-center text-sm text-muted-foreground">
                         Don't have an account?{' '}
                         <Link
                             to="/register"
-                            className="font-semibold text-blue-600 hover:underline"
+                            className="font-medium text-primary hover:underline underline-offset-4"
                         >
-                            Register
+                            Create one
                         </Link>
                     </p>
-
-                </CardContent>
-
-            </Card>
-
+                </div>
+            </div>
         </div>
     )
 }

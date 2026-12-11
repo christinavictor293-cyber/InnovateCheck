@@ -168,7 +168,7 @@ export const getAssessments = async (req, res, next) => {
         next(error);
     }
 };
-
+export default (first) => {second}
 // Get one assessment
 export const getAssessmentById = async (req, res, next) => {
     try {

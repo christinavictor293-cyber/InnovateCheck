@@ -39,8 +39,11 @@ function ProtectedRoute({ children }) {
     // Show loading while checking authentication
     if (isAuthenticated === null) {
         return (
-            <div className="min-h-screen flex items-center justify-center">
-                <p className="text-lg">Checking authentication...</p>
+            <div className="min-h-screen flex items-center justify-center bg-background">
+                <div className="flex flex-col items-center gap-3">
+                    <span className="h-8 w-8 rounded-full border-2 border-primary border-t-transparent animate-spin" />
+                    <p className="text-sm text-muted-foreground">Checking authentication...</p>
+                </div>
             </div>
         )
     }

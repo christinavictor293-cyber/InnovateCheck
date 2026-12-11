@@ -1,19 +1,16 @@
-
 import { useState, useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
+import { Lightbulb, Search, X, Sparkles, Pencil, Trash2 } from 'lucide-react'
 
 import api from '@/services/api'
 import MainLayout from '@/components/MainLayout'
+import PageHeader from '@/components/ui/PageHeader'
+import EmptyState from '@/components/ui/EmptyState'
 
 import { Button } from '@/components/ui/button'
-import {
-    Card,
-    CardContent,
-    CardHeader,
-    CardTitle
-} from '@/components/ui/card'
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
@@ -257,16 +254,10 @@ function Ideas() {
     return (
         <MainLayout>
             <div className="space-y-8">
-
-                <div>
-                    <h1 className="text-3xl font-bold">
-                        Project Ideas
-                    </h1>
-
-                    <p className="text-slate-500 mt-2">
-                        Submit and manage your project ideas.
-                    </p>
-                </div>
+                <PageHeader
+                    title="Project Ideas"
+                    description="Submit and manage your project ideas."
+                />
 
                 {/* Add or Edit Idea Form */}
                 <Card>
@@ -279,92 +270,66 @@ function Ideas() {
                     <CardContent>
                         <form
                             onSubmit={handleSubmit(onSubmit)}
-                            className="space-y-5"
+                            className="space-y-4"
                         >
-                            <div className="space-y-2">
-                                <Label htmlFor="title">
-                                    Project Title
-                                </Label>
+                            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div className="space-y-1.5">
+                                    <Label htmlFor="title">Project Title</Label>
+                                    <Input
+                                        id="title"
+                                        placeholder="Enter project title"
+                                        {...register('title')}
+                                    />
+                                    {errors.title && (
+                                        <p className="text-xs text-destructive">{errors.title.message}</p>
+                                    )}
+                                </div>
 
-                                <Input
-                                    id="title"
-                                    placeholder="Enter project title"
-                                    {...register('title')}
-                                />
-
-                                {errors.title && (
-                                    <p className="text-sm text-red-500">
-                                        {errors.title.message}
-                                    </p>
-                                )}
+                                <div className="space-y-1.5">
+                                    <Label htmlFor="category">Category</Label>
+                                    <Input
+                                        id="category"
+                                        placeholder="Education, Healthcare, etc."
+                                        {...register('category')}
+                                    />
+                                    {errors.category && (
+                                        <p className="text-xs text-destructive">{errors.category.message}</p>
+                                    )}
+                                </div>
                             </div>
 
-                            <div className="space-y-2">
-                                <Label htmlFor="description">
-                                    Description
-                                </Label>
-
+                            <div className="space-y-1.5">
+                                <Label htmlFor="description">Description</Label>
                                 <textarea
                                     id="description"
-                                    className="w-full min-h-28 border rounded-md p-3 text-sm"
+                                    className="w-full min-h-24 rounded-lg border border-input bg-transparent px-3 py-2 text-sm placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:border-ring transition-colors resize-none"
                                     placeholder="Describe your project idea"
                                     {...register('description')}
                                 />
-
                                 {errors.description && (
-                                    <p className="text-sm text-red-500">
-                                        {errors.description.message}
-                                    </p>
+                                    <p className="text-xs text-destructive">{errors.description.message}</p>
                                 )}
                             </div>
 
-                            <div className="space-y-2">
-                                <Label htmlFor="features">
-                                    Features
-                                </Label>
-
+                            <div className="space-y-1.5">
+                                <Label htmlFor="features">Features</Label>
                                 <Input
                                     id="features"
                                     placeholder="Attendance, Notifications, Timetable"
                                     {...register('features')}
                                 />
-
-                                <p className="text-xs text-slate-500">
+                                <p className="text-xs text-muted-foreground">
                                     Separate each feature using a comma.
                                 </p>
-
                                 {errors.features && (
-                                    <p className="text-sm text-red-500">
-                                        {errors.features.message}
-                                    </p>
+                                    <p className="text-xs text-destructive">{errors.features.message}</p>
                                 )}
                             </div>
 
-                            <div className="space-y-2">
-                                <Label htmlFor="category">
-                                    Category
-                                </Label>
-
-                                <Input
-                                    id="category"
-                                    placeholder="Education, Healthcare, etc."
-                                    {...register('category')}
-                                />
-
-                                {errors.category && (
-                                    <p className="text-sm text-red-500">
-                                        {errors.category.message}
-                                    </p>
-                                )}
-                            </div>
-
-                            <div className="flex gap-3">
-                                <Button
-                                    type="submit"
-                                    disabled={isSubmitting}
-                                >
+                            <div className="flex gap-2 pt-1">
+                                <Button type="submit" disabled={isSubmitting}>
                                     {isSubmitting
-                                        ? 'Saving...'
+                                        ? 'Saving…'
                                         : editingId
                                             ? 'Update Idea'
                                             : 'Add Idea'}
@@ -383,65 +348,47 @@ function Ideas() {
                         </form>
 
                         {message && (
-                            <p className="text-green-600 mt-4">
-                                {message}
-                            </p>
+                            <p className="text-sm text-[#15803D] mt-4 font-medium">{message}</p>
                         )}
-
                         {errorMessage && (
-                            <p className="text-red-500 mt-4">
-                                {errorMessage}
-                            </p>
+                            <p className="text-sm text-destructive mt-4">{errorMessage}</p>
                         )}
                     </CardContent>
                 </Card>
 
                 {/* Search and Filter */}
-                <Card>
-                    <CardHeader>
-                        <CardTitle>
-                            Search and Filter Ideas
-                        </CardTitle>
-                    </CardHeader>
+                <div className="flex flex-wrap gap-2 items-end">
+                    <div className="relative flex-1 min-w-48">
+                        <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
+                        <Input
+                            className="pl-8"
+                            placeholder="Search title or description…"
+                            value={search}
+                            onChange={(e) => setSearch(e.target.value)}
+                        />
+                    </div>
 
-                    <CardContent>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <Input
-                                placeholder="Search project title or description"
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                            />
+                    <Input
+                        className="flex-1 min-w-36"
+                        placeholder="Filter by category"
+                        value={categoryFilter}
+                        onChange={(e) => setCategoryFilter(e.target.value)}
+                    />
 
-                            <Input
-                                placeholder="Filter by category"
-                                value={categoryFilter}
-                                onChange={(e) => setCategoryFilter(e.target.value)}
-                            />
+                    <Button type="button" onClick={handleSearch} size="sm">
+                        Search
+                    </Button>
 
-                            <div className="flex gap-2">
-                                <Button
-                                    type="button"
-                                    onClick={handleSearch}
-                                >
-                                    Search
-                                </Button>
+                    <Button type="button" variant="outline" size="sm" onClick={clearFilters} className="gap-1">
+                        <X className="size-3" /> Clear
+                    </Button>
+                </div>
 
-                                <Button
-                                    type="button"
-                                    variant="outline"
-                                    onClick={clearFilters}
-                                >
-                                    Clear
-                                </Button>
-                            </div>
-                        </div>
-                    </CardContent>
-                </Card>
-
-                {/* Idea View Selection */}
-                <div className="flex flex-wrap gap-3">
+                {/* View toggle */}
+                <div className="flex gap-2">
                     <Button
                         variant={viewMode === 'all' ? 'default' : 'outline'}
+                        size="sm"
                         onClick={() => setViewMode('all')}
                     >
                         All Ideas
@@ -449,6 +396,7 @@ function Ideas() {
 
                     <Button
                         variant={viewMode === 'my' ? 'default' : 'outline'}
+                        size="sm"
                         onClick={() => setViewMode('my')}
                     >
                         My Ideas
@@ -458,32 +406,33 @@ function Ideas() {
                 {/* AI Analysis Result */}
                 {aiLoading && (
                     <Card>
-                        <CardContent className="p-6">
-                            Generating AI analysis. Please wait...
+                        <CardContent className="flex items-center gap-3 py-5">
+                            <span className="h-4 w-4 rounded-full border-2 border-primary border-t-transparent animate-spin shrink-0" />
+                            <span className="text-sm text-muted-foreground">Generating AI analysis…</span>
                         </CardContent>
                     </Card>
                 )}
 
                 {aiError && (
-                    <p className="text-red-500">{aiError}</p>
+                    <p className="text-sm text-destructive">{aiError}</p>
                 )}
 
                 {aiAnalysis && (
-                    <Card>
+                    <Card className="border-primary/20 bg-primary/5">
                         <CardHeader>
-                            <CardTitle>
+                            <CardTitle className="flex items-center gap-2">
+                                <Sparkles className="size-4 text-primary" />
                                 AI Analysis: {aiAnalysis.title}
                             </CardTitle>
                         </CardHeader>
-
                         <CardContent>
-                            <p className="whitespace-pre-wrap text-sm leading-7">
+                            <p className="whitespace-pre-wrap text-sm leading-7 text-foreground">
                                 {aiAnalysis.analysis}
                             </p>
-
                             <Button
                                 className="mt-4"
                                 variant="outline"
+                                size="sm"
                                 onClick={() => setAiAnalysis(null)}
                             >
                                 Close Analysis
@@ -492,80 +441,91 @@ function Ideas() {
                     </Card>
                 )}
 
-                {/* Display Ideas */}
+                {/* Ideas grid */}
                 <div>
-                    <h2 className="text-xl font-bold mb-4">
-                        {viewMode === 'my' ? 'My Ideas' : 'Existing Ideas'}
-                        {' '}({visibleIdeas.length})
-                    </h2>
+                    <p className="text-sm font-medium text-muted-foreground mb-4">
+                        {viewMode === 'my' ? 'My Ideas' : 'All Ideas'} &mdash; {visibleIdeas.length} result{visibleIdeas.length !== 1 ? 's' : ''}
+                    </p>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                        {visibleIdeas.map((idea) => (
-                            <Card key={idea._id}>
-                                <CardHeader>
-                                    <CardTitle>
-                                        {idea.title}
-                                    </CardTitle>
-                                </CardHeader>
+                    {visibleIdeas.length === 0 ? (
+                        <EmptyState
+                            icon={Lightbulb}
+                            title="No ideas found"
+                            description="Try adjusting your search or filters, or add a new idea above."
+                        />
+                    ) : (
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {visibleIdeas.map((idea) => (
+                                <Card key={idea._id} className="hover:shadow-md transition-shadow">
+                                    <CardHeader>
+                                        <div className="flex items-start justify-between gap-2">
+                                            <CardTitle className="text-sm leading-snug">
+                                                {idea.title}
+                                            </CardTitle>
+                                            <span className="shrink-0 inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-medium text-muted-foreground">
+                                                {idea.category}
+                                            </span>
+                                        </div>
+                                    </CardHeader>
 
-                                <CardContent>
-                                    <p className="text-sm text-slate-600">
-                                        {idea.description}
-                                    </p>
-
-                                    <p className="text-sm font-semibold mt-3">
-                                        Category: {idea.category}
-                                    </p>
-
-                                    <div className="mt-3">
-                                        <p className="text-sm font-semibold">
-                                            Features:
+                                    <CardContent className="space-y-3">
+                                        <p className="text-sm text-muted-foreground line-clamp-3">
+                                            {idea.description}
                                         </p>
 
-                                        <ul className="list-disc ml-5 text-sm text-slate-600">
-                                            {idea.features.map((feature, index) => (
-                                                <li key={index}>
-                                                    {feature}
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-
-                                    <div className="flex flex-wrap gap-3 mt-5">
-                                        <Button
-                                            onClick={() => handleAIAnalysis(idea)}
-                                            disabled={aiLoading}
-                                        >
-                                            {aiLoading ? 'Analyzing...' : 'AI Analysis'}
-                                        </Button>
-
-                                        {viewMode === 'my' && (
-                                            <>
-                                                <Button
-                                                    variant="outline"
-                                                    onClick={() => handleEdit(idea)}
-                                                >
-                                                    Edit
-                                                </Button>
-
-                                                <Button
-                                                    variant="destructive"
-                                                    onClick={() => handleDelete(idea._id)}
-                                                >
-                                                    Delete
-                                                </Button>
-                                            </>
+                                        {idea.features.length > 0 && (
+                                            <div className="flex flex-wrap gap-1.5">
+                                                {idea.features.map((feature, index) => (
+                                                    <span
+                                                        key={index}
+                                                        className="inline-flex items-center rounded-md bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground"
+                                                    >
+                                                        {feature}
+                                                    </span>
+                                                ))}
+                                            </div>
                                         )}
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        ))}
-                    </div>
 
-                    {visibleIdeas.length === 0 && (
-                        <p className="text-slate-500 text-center py-8">
-                            No ideas found.
-                        </p>
+                                        <div className="flex flex-wrap gap-2 pt-1">
+                                            <Button
+                                                size="sm"
+                                                variant="outline"
+                                                onClick={() => handleAIAnalysis(idea)}
+                                                disabled={aiLoading}
+                                                className="gap-1.5"
+                                            >
+                                                <Sparkles className="size-3" />
+                                                {aiLoading ? 'Analyzing…' : 'AI Analysis'}
+                                            </Button>
+
+                                            {viewMode === 'my' && (
+                                                <>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        onClick={() => handleEdit(idea)}
+                                                        className="gap-1.5"
+                                                    >
+                                                        <Pencil className="size-3" />
+                                                        Edit
+                                                    </Button>
+
+                                                    <Button
+                                                        size="sm"
+                                                        variant="destructive"
+                                                        onClick={() => handleDelete(idea._id)}
+                                                        className="gap-1.5"
+                                                    >
+                                                        <Trash2 className="size-3" />
+                                                        Delete
+                                                    </Button>
+                                                </>
+                                            )}
+                                        </div>
+                                    </CardContent>
+                                </Card>
+                            ))}
+                        </div>
                     )}
                 </div>
             </div>
