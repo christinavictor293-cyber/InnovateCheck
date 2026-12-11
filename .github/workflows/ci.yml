@@ -1,5 +1,4 @@
-
-name: InnovateCheck CI
+name: InnovateCheck CI Pipeline
 
 on:
   push:
@@ -11,7 +10,7 @@ on:
       - main
 
 jobs:
-  # 1. Frontend build
+  # Job 1: Frontend Build
   frontend-build:
     name: Frontend Build
     runs-on: ubuntu-latest
@@ -21,7 +20,7 @@ jobs:
         working-directory: frontend
 
     steps:
-      - name: Get project code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -31,17 +30,16 @@ jobs:
           cache: npm
           cache-dependency-path: frontend/package-lock.json
 
-      - name: Install frontend packages
+      - name: Install Frontend Dependencies
         run: npm ci
 
-      - name: Build frontend
+      - name: Build Frontend
         run: npm run build
 
-  # 2. Backend tests
+  # Job 2: Backend Jest Tests
   backend-test:
     name: Backend Jest Tests
     runs-on: ubuntu-latest
-
     needs: frontend-build
 
     defaults:
@@ -49,7 +47,7 @@ jobs:
         working-directory: backend
 
     steps:
-      - name: Get project code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -59,25 +57,24 @@ jobs:
           cache: npm
           cache-dependency-path: backend/package-lock.json
 
-      - name: Install backend packages
+      - name: Install Backend Dependencies
         run: npm ci
 
-      - name: Run backend Jest tests
+      - name: Run Jest Tests
         run: npm test
         env:
           MONGO_URI: ${{ secrets.MONGO_URI }}
           JWT_SECRET: ${{ secrets.JWT_SECRET }}
           NODE_ENV: test
 
-  # 3. Snyk security scan
+  # Job 3: Snyk Security Scan
   snyk-security:
     name: Snyk Security Scan
     runs-on: ubuntu-latest
-
     needs: backend-test
 
     steps:
-      - name: Get project code
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
       - name: Setup Node.js
@@ -88,23 +85,21 @@ jobs:
       - name: Install Snyk
         run: npm install --global snyk
 
-      # Frontend security scan
-      - name: Install frontend dependencies
+      - name: Install Frontend Dependencies
         working-directory: frontend
         run: npm ci
 
-      - name: Scan frontend dependencies
+      - name: Scan Frontend Dependencies
         working-directory: frontend
         run: snyk test --severity-threshold=high
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
 
-      # Backend security scan
-      - name: Install backend dependencies
+      - name: Install Backend Dependencies
         working-directory: backend
         run: npm ci
 
-      - name: Scan backend dependencies
+      - name: Scan Backend Dependencies
         working-directory: backend
         run: snyk test --severity-threshold=high
         env:
