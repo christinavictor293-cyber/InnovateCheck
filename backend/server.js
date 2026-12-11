@@ -19,10 +19,7 @@ const startServer = async () => {
         // Create Socket.IO server
         const io = new Server(httpServer, {
             cors: {
-                origin: [
-                    "http://localhost:5173",
-                    "http://localhost:5174"
-                ],
+                origin: process.env.CLIENT_URL,
                 credentials: true
             }
         });
@@ -78,7 +75,7 @@ const startServer = async () => {
         app.set("io", io);
 
         // Start server
-        httpServer.listen(PORT, () => {
+        httpServer.listen(PORT, "0.0.0.0", () => {
             console.log(`Server running on port ${PORT}`);
             console.log("Socket.IO server is ready");
         });
