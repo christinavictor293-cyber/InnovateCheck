@@ -37,5 +37,8 @@
     "mongodb-memory-server": "^12.0.0",
     "nodemon": "^3.1.14",
     "supertest": "^7.3.2"
+  },
+  "optionalDependencies": {
+    "gcp-metadata": "^7.0.1"
   }
 }
